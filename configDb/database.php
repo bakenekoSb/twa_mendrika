@@ -3,7 +3,7 @@
     $hostname = "localhost";
     $username = "root";
     $password = "";
-    $database = "biblio";
+    $database = "pret_livre";
 
     try {
         $connection = new PDO(

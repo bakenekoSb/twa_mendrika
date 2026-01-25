@@ -180,7 +180,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['recherche_livre'])) {
                     <?= htmlspecialchars(substr($livre['description_livre'], 0, 100)) ?>…
                 </p>
                 <p><strong>État :</strong>
-                    <?= $livre['etat_livre'] === 'libre' ? '📗 Disponible' : '📕 Emprunté' ?>
+                    <?= $livre['etat_livre'] === 'libre' ? 'Disponible' : 'Emprunté' ?>
                 </p>
 
                 <?php if ($livre['etat_livre'] === 'libre'): ?>

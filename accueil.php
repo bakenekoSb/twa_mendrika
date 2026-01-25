@@ -75,7 +75,7 @@
 <body>
     <header>
         <nav>
-            <div style="font-weight: 700; font-size: 1.2rem; color: var(--color-accent);">📚 Bibliothèque</div>
+            <div style="font-weight: 700; font-size: 1.2rem; color: var(--color-accent);"><img src="fond3.png" alt="erreur" width="50px" height="30px">  Bibliothèque</div>
             <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
                 <a href="./authentification/signUp.php">Inscrire</a>
                 <a href="./authentification/login.php">Se connecter</a>
@@ -105,7 +105,7 @@
         <!-- Action Buttons -->
         <div class="action-buttons">
             <form method="POST">
-                <button type="submit" name="btn_retourner">📖 Retourner un livre</button>
+                <button type="submit" name="btn_retourner">Retourner un livre</button>
             </form>
         </div>
 
@@ -130,7 +130,7 @@
                     <div class="livre-actions">
                         <form action="./traitement/traitement_emprunter.php" method="post">
                             <input type="hidden" name="id_livre" value="<?= $l['id_livre'] ?>">
-                            <button type="submit">📤 Emprunter</button>
+                            <button type="submit">Emprunter</button>
                         </form>
                     </div>
                 </div>

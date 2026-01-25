@@ -55,9 +55,10 @@ $livres = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
 <header>
     <nav>
-        <div class="logo">📚 Admin Bibliothèque</div>
+        <div class="logo"><img src="./../fond3.png" alt="erreur" width="50px" height="30px"> Admin Bibliothèque</div>
         <div class="menu">
             <a href="?action=add">Ajouter un livre</a>
+            <a href="./../authentification/deconnexion.php">Déconnexion</a>
         </div>
     </nav>
 </header>

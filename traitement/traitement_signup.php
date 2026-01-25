@@ -13,18 +13,26 @@
                     $mdp_membre = trim($_POST['mdp_membre']);
 
                     if (!empty($nom_membre && $mdp_membre)) {
-
-                        $query = "INSERT INTO membre (nom_membre, prenom_membre, email_membre, mdp_membre) 
-                                  VALUES (:nom_membre, :prenom_membre, :email_membre, :mdp_membre)";     
-                        $stmt = $connection->prepare($query);
-                        $stmt->bindValue(':nom_membre', $nom_membre);
-                        $stmt->bindValue(':prenom_membre', $prenom_membre);
-                        $stmt->bindValue(':email_membre', $email_membre);
-                        $stmt->bindValue(':mdp_membre', $mdp_membre);
-                        $stmt->execute();
+                        if ($nom_membre!=="admin" || $email_membre!=="admin@gmail.com") {
+                            $query = "INSERT INTO membre (nom_membre, prenom_membre, email_membre, role_membre, mdp_membre) 
+                                  VALUES (:nom_membre, :prenom_membre, :email_membre, 'membre', :mdp_membre)";     
+                            $stmt = $connection->prepare($query);
+                            $stmt->bindValue(':nom_membre', $nom_membre);
+                            $stmt->bindValue(':prenom_membre', $prenom_membre);
+                            $stmt->bindValue(':email_membre', $email_membre);
+                            $stmt->bindValue(':mdp_membre', $mdp_membre);
+                            $stmt->execute();
 
                         header('Location: ./../authentification/login.php');
 
+                        }else {
+                            echo "<script>
+                                alert('ce nom existe déjà veuillez choisir d'autre');
+                                window.location.href = './../authentification/signUp.php';
+                              </script>";
+                        }
+
+                        
                     }else{
                         echo "<script>
                                 alert('Veuillez remplir le champ');
