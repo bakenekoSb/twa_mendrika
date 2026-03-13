@@ -1,4 +1,4 @@
-<?php 
+<?php
     require_once('./configDb/database.php'); 
     session_start();
 
@@ -12,6 +12,18 @@
     header('Location: ./authentification/login.php');
     exit;
 }
+    //pour afficher historique des emprunts
+    $membre_id = $_SESSION['id_membre'] ?? null;
+    $query = "SELECT livres.titre_livre, emprunts.date_debut, emprunts.date_fin
+            FROM emprunts
+            JOIN livres ON emprunts.livre_id = livres.id_livre
+            WHERE emprunts.membre_id = :membre_id
+            ORDER BY emprunts.date_debut DESC";
+    $stmt = $connection->prepare($query);
+    $stmt->bindValue(':membre_id', $membre_id);
+    $stmt->execute();
+
+    $historique = $stmt->fetchAll(PDO::FETCH_ASSOC);//stocke tous les livres empruntés par le membre connecté 
 
     // Déterminer quel bouton a été cliqué
     $just_borrowed = isset($_SESSION['just_borrowed']) ? $_SESSION['just_borrowed'] : false;
@@ -66,7 +78,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Bibliothèque - Accueil</title>
-    <link rel="stylesheet" href="./accueil.css">
+    <link rel="stylesheet" href="accueil.css">
+    <link rel="stylesheet" href="table.css">
     <style>
         #modalEmprunts { display: <?= $show_modal_emprunts ? 'block' : 'none' ?>; }
         #modalRetour { display: <?= $show_modal_retour ? 'block' : 'none' ?>; }
@@ -102,33 +115,92 @@
             </form>
         </div>
 
+        <h2 id = "hist">Historique de mes emprunts</h2>
+
+        <div class="table-container">
+            <table class="table2">
+                <thead>
+                    <tr>
+                        <th>Livre</th>
+                        <th>Date d'emprunt</th>
+                        <th>Date de retour</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <?php
+                    if(count($historique) > 0){
+                        foreach($historique as $row){
+                            echo "<tr>
+                                    <td>".$row['titre_livre']."</td>
+                                    <td>".$row['date_debut']."</td>
+                                    <td>".$row['date_fin']."</td>
+                                </tr>";
+                        }
+                    }else{
+                        echo "<tr><td colspan='3'>Aucun emprunt</td></tr>";
+                    }
+                    ?>
+                </tbody>
+            </table>
+        </div>
+
         <!-- Action Buttons -->
         <div class="action-buttons">
             <form method="POST">
                 <button type="submit" name="btn_retourner">Retourner un livre</button>
+            </form>
+            <!-- Filtrage livre -->
+            <form method="GET">
+                <select name="categorie" onchange="this.form.submit()">
+                    <option value="">Choisir...</option>
+                    <option value="tous">Tous les categories</option>
+                    <?php
+                    //prend tous les categories sans doublons
+                    $sqlCategorie = "SELECT DISTINCT categorie FROM livres";
+                    $stmt = $connection->prepare($sqlCategorie);
+                    $stmt->execute();
+                    $resultCategorie = $stmt->fetchAll();//le resultat est sous forme de tableau
+
+                    foreach($resultCategorie as $r):?>
+                        <option value="<?php echo $r['categorie']; ?>"><?php echo $r['categorie']; ?></option>
+                    <?php endforeach; ?>
+                </select>
             </form>
         </div>
 
         <!-- liste des livres -->
         <div class="books-container">
             <?php 
+            //$_GET['categorie'] prend ce qui est dans value="" de la balise option
             $query = "SELECT * FROM livres ORDER BY id_livre DESC";
             $stmt = $connection->prepare($query);
+            if((isset($_GET['categorie'])) && (($_GET['categorie']) != "") && (($_GET['categorie']) != "tous")){
+                $categorie = $_GET['categorie'];
+                $query = "SELECT * FROM livres WHERE categorie = :categ ORDER BY id_livre DESC";
+                $stmt = $connection->prepare($query);
+                $stmt->bindValue(':categ', $categorie);
+            }
             $stmt->execute();
             $livres = $stmt->fetchAll();
-            
+            //affichage des livres
             foreach($livres as $l): ?>
                 <div class="livre">
-                    <!-- <img src="./<?= htmlspecialchars($l['image_livre']) ?>" alt="" width=100px> -->
                     <h3><?= htmlspecialchars($l['titre_livre']) ?></h3>
                     <div class="livre-meta">
                         <p><strong>Auteur:</strong> <?= htmlspecialchars($l['auteur_livre']) ?></p>
+                        <p><strong>Categorie:</strong> <?= htmlspecialchars($l['categorie']) ?></p>
+                        <p> <?php if($l['etat_livre'] === "libre") {
+                            echo '<span id="disponible">Disponible</span>';
+                        } else {
+                            echo '<span id="indisponible">Indisponible</span>';
+                        }?>
+                        </p>
                     </div>
                     <div class="livre-description">
                         <p><?= htmlspecialchars(substr($l['description_livre'], 0, 80)) ?><?= strlen($l['description_livre']) > 80 ? '...' : '' ?></p>
                     </div>
                     <div class="livre-actions">
-                        <form action="./traitement/traitement_emprunter.php" method="post">
+                        <form action="./traitement/traitement_emprunter.php" method="post" >
                             <input type="hidden" name="id_livre" value="<?= $l['id_livre'] ?>">
                             <button type="submit">Emprunter</button>
                         </form>

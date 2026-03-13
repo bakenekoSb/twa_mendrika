@@ -123,7 +123,7 @@ h1 {
 
 .admin-table {
     width: 100%;
-    border-collapse: collapse;
+    border-collapse: collapse ;
     background: white;
     border-radius: 10px;
     overflow: hidden;

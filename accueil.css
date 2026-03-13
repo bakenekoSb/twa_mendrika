@@ -421,6 +421,18 @@ footer a:hover {
     color: #8B6F47;
 }
 
+#disponible{
+    background-color: rgb(147, 233, 147);
+    padding: 5px 10px;
+    border-radius: 5px;
+}
+
+#indisponible{
+    background-color: rgb(238, 130, 130);
+    padding: 5px 10px;
+    border-radius: 5px;
+}
+
 /* ============ RESPONSIVE ============ */
 @media (max-width: 768px) {
     h1 {

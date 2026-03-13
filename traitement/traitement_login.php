@@ -37,7 +37,7 @@
                             }
                         }else {
                             echo "<script>
-                                alert('information incompatible, inscrivez vous');
+                                alert('information incompatible, vérifiez votre mot de passe ou votre nom ou inscrivez vous');
                                 window.location.href = './../authentification/login.php';
                               </script>";
                         }
