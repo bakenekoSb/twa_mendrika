@@ -80,6 +80,7 @@
     <title>Bibliothèque - Accueil</title>
     <link rel="stylesheet" href="accueil.css">
     <link rel="stylesheet" href="table.css">
+    <link rel="stylesheet" href="assets/theme.css">
     <style>
         #modalEmprunts { display: <?= $show_modal_emprunts ? 'block' : 'none' ?>; }
         #modalRetour { display: <?= $show_modal_retour ? 'block' : 'none' ?>; }
@@ -90,6 +91,7 @@
         <nav>
             <div style="font-weight: 700; font-size: 1.2rem; color: var(--color-accent);"><img src="fond3.png" alt="erreur" width="50px" height="30px">  Bibliothèque</div>
             <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                <button id="theme-toggle">🌙 / ☀️</button>
                 <a href="./authentification/signUp.php">Inscrire</a>
                 <a href="./authentification/login.php">Se connecter</a>
                 <a href="./authentification/deconnexion.php">Se déconnecter</a>
@@ -268,5 +270,6 @@
         document.getElementById('modalRetour').style.display = 'none';
     }
     </script>
+    <script src="assets/theme.js"></script>
 </body>
 </html>

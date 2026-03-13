@@ -1,0 +1,61 @@
+/* THEME CLAIR (par défaut) */
+body {
+    background-color: #ffffff;
+    color: #222;
+    transition:0.5s;
+}
+
+/* boutons */
+#theme-toggle {
+    background-color: white;
+    color: black;
+    border: none;
+    transition:0.5s;
+}
+#theme-toggle:hover {
+    background-color: #FAF7F2;
+    padding: 5px 0px 5px 5px;
+    border-radius: 15px;
+    transition:0.5s;
+}
+
+/* cartes / conteneurs */
+.card {
+    background: #f5f5f5;
+}
+
+/* -------------------- */
+/* THEME SOMBRE */
+/* -------------------- */
+
+body.dark {
+    background: grey;
+    transition:0.5s;
+
+}
+
+body.dark .livre{
+    background: #1a1919;
+    transition:0.5s;
+}
+body.dark thead{
+    background: #1a1919;
+    transition:0.5s;
+}
+/*
+body.dark .card {
+    background: #1e1e1e;
+}
+
+body.dark button {
+    background-color: #333;
+    color: white;
+}
+
+body.dark input,
+body.dark select,
+body.dark textarea {
+    background-color: #222;
+    color: #fff;
+    border: 1px solid #555;
+}

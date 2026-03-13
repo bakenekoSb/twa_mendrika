@@ -50,6 +50,7 @@ $livres = $stmt->fetchAll(PDO::FETCH_ASSOC);
     <meta charset="UTF-8">
     <title>Admin - Gestion des Livres</title>
     <link rel="stylesheet" href="./admin.css">
+    <link rel="stylesheet" href="./../assets/theme.css">
 </head>
 <body>
 
@@ -57,6 +58,7 @@ $livres = $stmt->fetchAll(PDO::FETCH_ASSOC);
     <nav>
         <div class="logo"><img src="./../fond3.png" alt="erreur" width="50px" height="30px"> Admin Bibliothèque</div>
         <div class="menu">
+            <button id="theme-toggle">🌙 / ☀️</button>
             <a href="?action=add">Ajouter un livre</a>
             <a href="./../authentification/deconnexion.php">Déconnexion</a>
         </div>
@@ -141,6 +143,8 @@ $livres = $stmt->fetchAll(PDO::FETCH_ASSOC);
     </table>
 </div>
 </main>
+
+<script src="./../assets/theme.js"></script>
 
 </body>
 </html>
