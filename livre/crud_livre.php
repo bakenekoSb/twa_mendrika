@@ -1,29 +1,72 @@
+<?php 
+session_start(); 
+?>
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+<meta charset="UTF-8">
+<title>Ajout livre</title>
+
+<link rel="stylesheet" href="./../assets/theme.css">
+
+<script>
+function showNotification(message, type='success', duration=3000){
+    const notification = document.getElementById("notification");
+
+    notification.textContent = message;
+    notification.className = "notification " + type;
+
+    notification.style.display="block";
+
+    setTimeout(()=>{
+        notification.style.display="none";
+    },duration);
+}
+</script>
+
 </head>
+
 <body>
-    <h1>Ajout des livres</h1>
-    
-    <form action="./../traitement/traitement_crud_livre.php" method="post">
 
-        <label for="">Image</label>
-        <input type="text" name="image_livre" id="" required><br>
+<div id="notification" class="notification"></div>
 
-        <label for="">Titre</label>
-        <input type="text" name="titre_livre" id="" required><br>
+<?php
+if(isset($_SESSION['notif'])):
+$notif = $_SESSION['notif'];
+unset($_SESSION['notif']);
+?>
 
-        <label for="">Description</label>
-        <textarea name="description_livre" rows="3" cols="50" required></textarea><br>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+showNotification(
+<?= json_encode($notif['message']) ?>,
+<?= json_encode($notif['type']) ?>,
+3000
+);
+});
+</script>
 
-        <label for="">Auteur</label>
-        <input type="text" name="auteur_livre" id="" required><br>
+<?php endif; ?>
 
-        <button type="submit" name="btn_ajout">Ajouter</button>
-    </form>
+<h1>Ajout des livres</h1>
+
+<form action="./../traitement/traitement_crud_livre.php" method="post">
+
+<label>Image</label>
+<input type="text" name="image_livre" required><br>
+
+<label>Titre</label>
+<input type="text" name="titre_livre" required><br>
+
+<label>Description</label>
+<textarea name="description_livre" rows="3" cols="50" required></textarea><br>
+
+<label>Auteur</label>
+<input type="text" name="auteur_livre" required><br>
+
+<button type="submit" name="btn_ajout">Ajouter</button>
+
+</form>
 
 </body>
 </html>

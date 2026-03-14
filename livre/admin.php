@@ -18,12 +18,26 @@ if ($action === 'add' && $_SERVER['REQUEST_METHOD'] === 'POST') {
         'description' => $description_livre,
         'auteur' => $auteur_livre
     ]);
+
+    $_SESSION['notif'] = [
+        'message' => 'Livre ajouté avec succès !',
+        'type' => 'success'
+    ];
+    header("Location: admin.php");
+    exit;
 }
 
 // SUPPRESSION
 if ($action === 'delete' && isset($_GET['id_livre'])) {
     $id_livre = intval($_GET['id_livre']);
     $connection->exec("DELETE FROM livres WHERE id_livre = $id_livre");
+
+    $_SESSION['notif'] = [
+        'message' => 'Livre supprimé avec succès !',
+        'type' => 'success'
+    ];
+    header("Location: admin.php");
+    exit;
 }
 
 // MODIFICATION
@@ -37,6 +51,13 @@ if ($action === 'update' && $_SERVER['REQUEST_METHOD'] === 'POST') {
         $_POST['auteur_livre'],
         $_POST['id_livre']
     ]);
+
+    $_SESSION['notif'] = [
+        'message' => 'Livre modifié avec succès !',
+        'type' => 'success'
+    ];
+    header("Location: admin.php");
+    exit;
 }
 
 // LECTURE
@@ -50,13 +71,75 @@ $livres = $stmt->fetchAll(PDO::FETCH_ASSOC);
     <meta charset="UTF-8">
     <title>Admin - Gestion des Livres</title>
     <link rel="stylesheet" href="./admin.css">
+    <link rel="stylesheet" href="./../assets/theme.css">
+
+    <style>
+        /* Notification globale */
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            min-width: 250px;
+            padding: 15px 20px;
+            border-radius: 8px;
+            color: #fff;
+            font-family: Arial, sans-serif;
+            font-size: 14px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.5s, transform 0.5s;
+            z-index: 9999;
+        }
+        .notification.success { background-color: #4CAF50; }
+        .notification.error { background-color: #f44336; }
+        .notification.show {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+    </style>
+
+    <script>
+        function showNotification(message, type = 'success', duration = 3000) {
+            const notification = document.getElementById('notification');
+            if (!notification) return;
+            notification.textContent = message;
+            notification.className = "notification " + type;
+
+            setTimeout(() => {
+                notification.classList.add("show");
+            }, 50);
+
+            setTimeout(() => {
+                notification.classList.remove("show");
+            }, duration);
+        }
+    </script>
 </head>
 <body>
+    <div id="notification" class="notification"></div>
+
+    <?php
+        if (isset($_SESSION['notif'])):
+            $notif = $_SESSION['notif'];
+            unset($_SESSION['notif']);
+    ?>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            showNotification(
+                <?= json_encode($notif['message']) ?>,
+                <?= json_encode($notif['type']) ?>,
+                3000
+            );
+        });
+    </script>
+    <?php endif; ?>
 
 <header>
     <nav>
         <div class="logo"><img src="./../fond3.png" alt="erreur" width="50px" height="30px"> Admin Bibliothèque</div>
         <div class="menu">
+            <button id="theme-toggle">🌙 / ☀️</button>
             <a href="?action=add">Ajouter un livre</a>
             <a href="./../authentification/deconnexion.php">Déconnexion</a>
         </div>
@@ -68,7 +151,6 @@ $livres = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
     <!-- FORM AJOUT / MODIFICATION -->
     <?php if ($action === 'add' || ($action === 'update' && isset($_GET['id_livre']))): 
-
         $book = null;
         if ($action === 'update') {
             $stmt = $connection->prepare("SELECT * FROM livres WHERE id_livre=?");
@@ -101,46 +183,47 @@ $livres = $stmt->fetchAll(PDO::FETCH_ASSOC);
     <?php endif; ?>
 
     <!-- LISTE DES LIVRES -->
- <div class="table-container">
-    <table class="admin-table">
-        <thead>
-            <tr>
-                <th>ID</th>
-                <th>Titre</th>
-                <th>Auteur</th>
-                <th>État</th>
-                <th>Description</th>
-                <th>Actions</th>
-            </tr>
-        </thead>
-        <tbody>
-            <?php foreach ($livres as $l): ?>
+    <div class="table-container">
+        <table class="admin-table">
+            <thead>
                 <tr>
-                    <td><?= $l['id_livre'] ?></td>
-                    <td><?= htmlspecialchars($l['titre_livre']) ?></td>
-                    <td><?= htmlspecialchars($l['auteur_livre']) ?></td>
-                    <td>
-                        <span class="etat <?= $l['etat_livre'] === 'libre' ? 'libre' : 'emprunte' ?>">
-                            <?= htmlspecialchars($l['etat_livre']) ?>
-                        </span>
-                    </td>
-                    <td class="desc-cell">
-                        <?= htmlspecialchars(substr($l['description_livre'], 0, 60)) ?>…
-                    </td>
-                    <td class="actions">
-                        <a class="btn-edit" href="?action=update&id_livre=<?= $l['id_livre'] ?>">Modifier</a>
-                        <a class="btn-delete"
-                           href="?action=delete&id_livre=<?= $l['id_livre'] ?>"
-                           onclick="return confirm('Supprimer ce livre ?')">
-                           Supprimer
-                        </a>
-                    </td>
+                    <th>ID</th>
+                    <th>Titre</th>
+                    <th>Auteur</th>
+                    <th>État</th>
+                    <th>Description</th>
+                    <th>Actions</th>
                 </tr>
-            <?php endforeach; ?>
-        </tbody>
-    </table>
-</div>
+            </thead>
+            <tbody>
+                <?php foreach ($livres as $l): ?>
+                    <tr>
+                        <td><?= $l['id_livre'] ?></td>
+                        <td><?= htmlspecialchars($l['titre_livre']) ?></td>
+                        <td><?= htmlspecialchars($l['auteur_livre']) ?></td>
+                        <td>
+                            <span class="etat <?= $l['etat_livre'] === 'libre' ? 'libre' : 'emprunte' ?>">
+                                <?= htmlspecialchars($l['etat_livre']) ?>
+                            </span>
+                        </td>
+                        <td class="desc-cell">
+                            <?= htmlspecialchars(substr($l['description_livre'], 0, 60)) ?>…
+                        </td>
+                        <td class="actions">
+                            <a class="btn-edit" href="?action=update&id_livre=<?= $l['id_livre'] ?>">Modifier</a>
+                            <a class="btn-delete"
+                               href="?action=delete&id_livre=<?= $l['id_livre'] ?>"
+                               onclick="return confirm('Supprimer ce livre ?')">
+                               Supprimer
+                            </a>
+                        </td>
+                    </tr>
+                <?php endforeach; ?>
+            </tbody>
+        </table>
+    </div>
 </main>
 
+<script src="./../assets/theme.js"></script>
 </body>
 </html>

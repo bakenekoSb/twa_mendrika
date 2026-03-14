@@ -1,0 +1,31 @@
+
+.table2 {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0,0,0,.1);
+}
+
+.table2 thead {
+    background: #6a4f3a;
+    color: white;
+}
+
+.table2 th,
+.table2 td {
+    padding: 14px 16px;
+    text-align: left;
+}
+.table2 tbody tr:nth-child(even) {
+    background: #f7f1e9;
+}
+
+.table2 tbody tr:hover {
+    background: #efe6db;
+}
+
+#hist {
+    text-align: center;
+}
