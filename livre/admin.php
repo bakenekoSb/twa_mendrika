@@ -72,6 +72,7 @@ $livres = $stmt->fetchAll(PDO::FETCH_ASSOC);
     <title>Admin - Gestion des Livres</title>
     <link rel="stylesheet" href="./admin.css">
     <link rel="stylesheet" href="./../assets/theme.css">
+<<<<<<< HEAD
 
     <style>
         /* Notification globale */
@@ -115,6 +116,8 @@ $livres = $stmt->fetchAll(PDO::FETCH_ASSOC);
             }, duration);
         }
     </script>
+=======
+>>>>>>> c27df6d0db2983335dfb3ed81edef331fd8ecf26
 </head>
 <body>
     <div id="notification" class="notification"></div>
@@ -225,5 +228,9 @@ $livres = $stmt->fetchAll(PDO::FETCH_ASSOC);
 </main>
 
 <script src="./../assets/theme.js"></script>
+<<<<<<< HEAD
+=======
+
+>>>>>>> c27df6d0db2983335dfb3ed81edef331fd8ecf26
 </body>
 </html>

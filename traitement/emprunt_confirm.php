@@ -1,5 +1,8 @@
 <?php
+<<<<<<< HEAD
     
+=======
+>>>>>>> c27df6d0db2983335dfb3ed81edef331fd8ecf26
     require_once('./../configDb/database.php');
     session_start();
 
@@ -12,7 +15,10 @@
     $timestamp = strtotime('+14 days');
     $date_fin = date('Y-m-d', $timestamp);
 
+<<<<<<< HEAD
 try {
+=======
+>>>>>>> c27df6d0db2983335dfb3ed81edef331fd8ecf26
     $query = "INSERT INTO emprunts (livre_id, membre_id, date_debut, date_fin) VALUES (:livre_id, :membre_id, :date_debut, :date_fin)";
     $stmt = $connection->prepare($query);
     $stmt->bindValue(':livre_id', $livre_id);
@@ -25,6 +31,7 @@ try {
     $stmtEtat = $connection->prepare($queryEtat);
     $stmtEtat->bindValue(':livre_id', $livre_id);
     $stmtEtat->execute();
+<<<<<<< HEAD
   //Notification de succès + redirection après 3s
     $_SESSION['notif'] = ['message' => 'Emprunt réussi !', 'type' => 'success'];
 
@@ -36,4 +43,11 @@ header('Location: ./../accueil.php');
 $_SESSION['just_borrowed'] = true;  // Flag pour afficher la modal des emprunts
 
 exit;
+=======
+    
+    echo "<script>
+            alert('Emprunt réussi !');
+            window.location.href='./../accueil.php';
+        </script>";
+>>>>>>> c27df6d0db2983335dfb3ed81edef331fd8ecf26
 ?>

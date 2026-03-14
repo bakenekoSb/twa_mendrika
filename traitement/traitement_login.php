@@ -20,10 +20,35 @@ try {
                 $_SESSION['nom_membre'] = $membre['nom_membre'];
                 $_SESSION['role_membre'] = $membre['role_membre'];
 
+<<<<<<< HEAD
                 $_SESSION['notif'] = [
                     'message' => "Connexion réussie, {$membre['nom_membre']}",
                     'type' => 'success'
                 ];
+=======
+                        if ($membre) {
+                            $_SESSION['id_membre'] = $membre['id_membre'];
+                            $_SESSION['nom_membre'] = $membre['nom_membre'];
+                            $_SESSION['role_membre'] = $membre['role_membre'];
+                            if ($_SESSION['nom_membre'] !== "admin" && $_SESSION['role_membre'] !== 'admin'){
+                                echo "<script>
+                                        alert('Connexion réussie $_SESSION[nom_membre]');
+                                        window.location.href = './../accueil.php';
+                                        </script>";
+                            } else {
+                                echo "<script>
+                                alert('Connexion réussie $_SESSION[nom_membre]');
+                                window.location.href = './../livre/admin.php';
+                              </script>";
+                            }
+                        }else {
+                            echo "<script>
+                                alert('information incompatible, vérifiez votre mot de passe ou votre nom ou inscrivez vous');
+                                window.location.href = './../authentification/login.php';
+                              </script>";
+                        }
+                    }
+>>>>>>> c27df6d0db2983335dfb3ed81edef331fd8ecf26
 
                 // Redirection selon rôle
                 if ($membre['role_membre'] === 'admin' || $membre['nom_membre'] === 'admin') {
